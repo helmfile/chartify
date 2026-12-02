@@ -3,7 +3,10 @@ package chartify
 import (
 	"os"
 	"path/filepath"
+	"sort"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 )
 
 func TestSearchFileOptsMatches(t *testing.T) {
@@ -30,9 +33,7 @@ func TestSearchFileOptsMatches(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			if got := c.opts.matches(c.path, c.sep); got != c.want {
-				t.Errorf("matches(%q, %q) = %v, want %v", c.path, c.sep, got, c.want)
-			}
+			require.Equal(t, c.want, c.opts.matches(c.path, c.sep), "matches(%q, %q)", c.path, c.sep)
 		})
 	}
 }
@@ -41,19 +42,21 @@ func TestSearchFilesFindsManifests(t *testing.T) {
 	dir := t.TempDir()
 	for _, f := range []string{"a.yaml", "b.yml", "c.yaml.gotmpl", "README.md", filepath.Join("sub", "d.yaml")} {
 		p := filepath.Join(dir, f)
-		if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(p, []byte("x: 1\n"), 0644); err != nil {
-			t.Fatal(err)
-		}
+		require.NoError(t, os.MkdirAll(filepath.Dir(p), 0755))
+		require.NoError(t, os.WriteFile(p, []byte("x: 1\n"), 0644))
 	}
+
 	r := New()
 	files, err := r.SearchFiles(SearchFileOpts{basePath: dir, fileType: []string{"yaml", "yml"}})
-	if err != nil {
-		t.Fatal(err)
+	require.NoError(t, err)
+
+	relPaths := make([]string, 0, len(files))
+	for _, f := range files {
+		rel, err := filepath.Rel(dir, f)
+		require.NoError(t, err)
+		relPaths = append(relPaths, rel)
 	}
-	if len(files) != 3 {
-		t.Errorf("found %v, want a.yaml, b.yml and sub/d.yaml", files)
-	}
+	sort.Strings(relPaths)
+
+	require.Equal(t, []string{"a.yaml", "b.yml", filepath.Join("sub", "d.yaml")}, relPaths)
 }
