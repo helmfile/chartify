@@ -128,7 +128,7 @@ CGO_ENABLED=0 go test ./...
 
 ### Prerequisites
 - Go 1.27.2+
-- Helm v4.3.1 (helm command)
+- Helm v4.3.2 (helm command)
 - Kustomize v5.8.0+ (kustomize command)
 
 ### External Dependencies
