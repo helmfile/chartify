@@ -11,8 +11,8 @@ jobs:
     strategy:
       matrix:
         helm-version:
-          - v3.22.1
-          - v4.3.2
+          - v3.22.2
+          - v4.3.3
     steps:
       - name: Check out code into the Go module directory
         uses: actions/checkout@v7
