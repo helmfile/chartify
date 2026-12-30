@@ -307,6 +307,16 @@ func TestIntegration(t *testing.T) {
 		chart:       "./testdata/charts/importvalues",
 	})
 
+	// SAVE_SNAPSHOT=1 go test -run ^TestIntegration/local_chart_with_dependency_disabled_by_tag$ ./
+	runTest(t, integrationTestCase{
+		description: "local chart with dependency disabled by tag",
+		release:     "myapp",
+		chart:       "./testdata/localchart_with_tags",
+		opts: ChartifyOpts{
+			OverrideNamespace: "force",
+		},
+	})
+
 	// SAVE_SNAPSHOT=1 go test -run ^TestIntegration/empty_render_no_op$ ./
 	// Tests that a chart whose templates all render to nothing (e.g. gated behind a falsy
 	// conditional) is treated as a no-op rather than causing an assertion error.

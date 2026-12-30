@@ -1,0 +1,10 @@
+---
+# Source: localchart-with-tags/templates/configmap.yaml
+# Source: localchart-with-tags/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: myapp-app
+  namespace: force
+data:
+  foo: bar
