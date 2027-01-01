@@ -22,7 +22,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Golangci lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: v2.15.0
           install-mode: goinstall
