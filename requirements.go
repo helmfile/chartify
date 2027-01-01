@@ -18,6 +18,8 @@ type Dependency struct {
 	Condition  string `yaml:"condition,omitempty"`
 	Alias      string `yaml:"alias,omitempty"`
 	Version    string `yaml:"version,omitempty"`
+	// Tags enable or disable the dependency through the `tags` of the values.
+	Tags []string `yaml:"tags,omitempty"`
 	// ImportValues holds the mapping of source values to parent key to be imported. Each item can be a
 	// string or pair of child/parent sublist items.
 	ImportValues []any `yaml:"import-values,omitempty"`
